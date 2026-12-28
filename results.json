@@ -1,0 +1,69 @@
+{
+  "ordinary": {
+    "submitted": 3,
+    "accepted": 3,
+    "rejected": [],
+    "killed": {
+      "member_rate": [
+        "loyal"
+      ]
+    },
+    "survived": [
+      "coupon_at_min",
+      "lower_limit",
+      "rounding",
+      "shipping_at_min",
+      "shipping_basis",
+      "stacking",
+      "unknown_code",
+      "upper_limit"
+    ],
+    "mutation_score": 0.1111
+  },
+  "extended": {
+    "submitted": 11,
+    "accepted": 9,
+    "rejected": [
+      {
+        "case": "duplicate",
+        "reason": "duplicate request"
+      },
+      {
+        "case": "bad arithmetic",
+        "reason": "disagrees with reference"
+      }
+    ],
+    "killed": {
+      "lower_limit": [
+        "zero"
+      ],
+      "upper_limit": [
+        "ceiling"
+      ],
+      "member_rate": [
+        "loyal",
+        "fraction"
+      ],
+      "coupon_at_min": [
+        "coupon threshold"
+      ],
+      "stacking": [
+        "combined"
+      ],
+      "rounding": [
+        "fraction"
+      ],
+      "shipping_at_min": [
+        "combined"
+      ],
+      "shipping_basis": [
+        "combined"
+      ],
+      "unknown_code": [
+        "unknown"
+      ]
+    },
+    "survived": [],
+    "mutation_score": 1.0
+  }
+}

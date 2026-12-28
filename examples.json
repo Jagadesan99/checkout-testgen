@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {"name":"regular","request":{"subtotal":3000,"member":false,"coupon":"NONE"},"status":200,"expected":{"discount":0,"shipping":300,"total":3300}},
+    {"name":"loyal","request":{"subtotal":4000,"member":true,"coupon":"NONE"},"status":200,"expected":{"discount":200,"shipping":300,"total":4100}},
+    {"name":"promo","request":{"subtotal":9000,"member":false,"coupon":"SAVE10"},"status":200,"expected":{"discount":900,"shipping":0,"total":8100}},
+    {"name":"zero","request":{"subtotal":0,"member":true,"coupon":"NONE"},"status":422,"expected":{"error":"invalid"}},
+    {"name":"ceiling","request":{"subtotal":100000,"member":false,"coupon":"NONE"},"status":200,"expected":{"discount":0,"shipping":0,"total":100000}},
+    {"name":"coupon threshold","request":{"subtotal":2000,"member":false,"coupon":"SAVE10"},"status":200,"expected":{"discount":200,"shipping":300,"total":2100}},
+    {"name":"combined","request":{"subtotal":5000,"member":true,"coupon":"SAVE10"},"status":200,"expected":{"discount":500,"shipping":0,"total":4500}},
+    {"name":"fraction","request":{"subtotal":2019,"member":true,"coupon":"NONE"},"status":200,"expected":{"discount":100,"shipping":300,"total":2219}},
+    {"name":"unknown","request":{"subtotal":1200,"member":false,"coupon":"NOPE"},"status":422,"expected":{"error":"invalid"}},
+    {"name":"duplicate","request":{"subtotal":3000,"member":false,"coupon":"NONE"},"status":200,"expected":{"discount":0,"shipping":300,"total":3300}},
+    {"name":"bad arithmetic","request":{"subtotal":3001,"member":false,"coupon":"NONE"},"status":200,"expected":{"discount":0,"shipping":300,"total":3300}}
+  ]
+}
